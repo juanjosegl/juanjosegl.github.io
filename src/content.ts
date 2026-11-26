@@ -119,12 +119,13 @@ const es = {
   },
   skillsTitle: "Habilidades",
   skills: [
-    { group: "Lenguajes", items: "TypeScript, JavaScript, PHP, SQL, Python, Java" },
+    { group: "Lenguajes", items: "TypeScript, JavaScript, PHP, SQL, Python, Java, C#" },
     { group: "Frontend", items: "Vue.js, React, Next.js, Tailwind CSS" },
     { group: "Backend", items: "NestJS, Node.js, Laravel, APIs REST, Prisma, Swagger/OpenAPI" },
     { group: "Bases de datos", items: "PostgreSQL, MySQL, Redis, MongoDB" },
     { group: "DevOps y pruebas", items: "Docker, Git, GitHub Actions, Jest, Linux, SSH, Vercel, Render" },
-    { group: "Idiomas", items: "Español nativo, inglés B1 (lectura técnica)" },
+    { group: "Proyectos académicos", items: "Angular, Spring Boot, C# / ASP.NET, Unity (universidad y proyectos personales)" },
+    { group: "Idiomas", items: "Español nativo, inglés A2 (lectura técnica)" },
   ],
   educationTitle: "Formación",
   education: [
@@ -227,12 +228,13 @@ const en: Content = {
   },
   skillsTitle: "Skills",
   skills: [
-    { group: "Languages", items: "TypeScript, JavaScript, PHP, SQL, Python, Java" },
+    { group: "Languages", items: "TypeScript, JavaScript, PHP, SQL, Python, Java, C#" },
     { group: "Frontend", items: "Vue.js, React, Next.js, Tailwind CSS" },
     { group: "Backend", items: "NestJS, Node.js, Laravel, REST APIs, Prisma, Swagger/OpenAPI" },
     { group: "Databases", items: "PostgreSQL, MySQL, Redis, MongoDB" },
     { group: "DevOps and testing", items: "Docker, Git, GitHub Actions, Jest, Linux, SSH, Vercel, Render" },
-    { group: "Spoken languages", items: "Spanish (native), English B1 (technical reading)" },
+    { group: "Academic projects", items: "Angular, Spring Boot, C# / ASP.NET, Unity (university and personal projects)" },
+    { group: "Spoken languages", items: "Spanish (native), English A2 (technical reading)" },
   ],
   educationTitle: "Education",
   education: [
