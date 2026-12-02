@@ -103,7 +103,7 @@ const es = {
             "Un flujo de n8n que pasa al inventario las facturas de los proveedores: se sube el PDF, una IA local lo lee y el stock queda sumado. Si algo no cuadra, una persona lo aprueba antes de tocar el inventario.",
           points: [
             "Un LLM local (Ollama con qwen2.5) transcribe la factura a JSON con un esquema fijo. El código valida las cuentas, busca cada línea en el catálogo por SKU y decide si se aplica sola o pasa a revisión.",
-            "Evaluado con 20 facturas de 3 proveedores con formatos distintos y errores a propósito: el 96 % de los campos leídos bien, 16 de 20 decisiones correctas (las otras 4 pidieron revisión de más) y ninguna factura con errores sumó stock sin revisión.",
+            "Evaluado con 20 facturas de 3 proveedores con formatos distintos y errores a propósito: el 98,8 % de los campos leídos bien, 18 de 20 decisiones correctas (las otras 2 pidieron revisión de más) y ninguna factura con errores sumó stock sin revisión.",
             "Página de revisión que propone el producto para las líneas sin código, aviso por Telegram, bloqueo de facturas duplicadas y reporte de las líneas que fallen.",
             "16 pruebas automáticas de la lógica en GitHub Actions. El modelo se cambia por cualquier API compatible con OpenAI desde variables de entorno.",
           ],
@@ -266,7 +266,7 @@ const en: Content = {
             "An n8n workflow that loads supplier invoices into inventory: upload the PDF, a local AI reads it and the stock is added. If anything doesn't add up, a person approves it before inventory changes.",
           points: [
             "A local LLM (Ollama with qwen2.5) transcribes the invoice into JSON with a fixed schema. Code checks the math, matches each line to the catalog by SKU and decides whether to apply it or send it to review.",
-            "Evaluated on 20 invoices from 3 suppliers with different layouts and planted errors: 96% of fields read correctly, 16 of 20 correct decisions (the other 4 asked for review unnecessarily), and no faulty invoice added stock without review.",
+            "Evaluated on 20 invoices from 3 suppliers with different layouts and planted errors: 98.8% of fields read correctly, 18 of 20 correct decisions (the other 2 asked for review unnecessarily), and no faulty invoice added stock without review.",
             "Review page that suggests the product for lines without a code, Telegram notifications, duplicate-invoice protection and a report of any lines that fail.",
             "16 automated tests of the logic on GitHub Actions. The model can be swapped for any OpenAI-compatible API through environment variables.",
           ],
