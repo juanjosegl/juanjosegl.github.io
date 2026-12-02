@@ -80,6 +80,24 @@ const es = {
       ],
       stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Jest", "GitHub Actions"],
       links: projectLinks.projectflow,
+      extras: [
+        {
+          title: "Asistente con IA y servidor MCP (tool calling)",
+          summary:
+            "Un asistente en español que responde preguntas sobre los proyectos y hace cambios en ProjectFlow llamando a su API. Las mismas herramientas se exponen como servidor MCP para Claude Desktop u otros clientes.",
+          points: [
+            "8 herramientas (5 de consulta y 3 de cambio) que reciben nombres y resuelven los ids en código. Ningún cambio se ejecuta sin la confirmación del usuario y no hay herramientas para borrar.",
+            "Entra con la sesión del propio usuario, así la API aplica sus permisos por rol: alguien fuera del equipo no ve nada y recibe 403.",
+            "Evaluado con 30 preguntas: elige la herramienta correcta en el 97 % de los casos y también los argumentos en el 90 %, con un LLM local (Ollama, qwen2.5:7b) en CPU.",
+            "18 pruebas unitarias y 3 de integración contra la API real y el servidor MCP, que GitHub Actions corre en cada push.",
+          ],
+          stack: ["TypeScript", "MCP", "Tool calling", "Ollama", "LLM", "node:test", "GitHub Actions"],
+          links: [
+            { label: "Código y documentación", href: "https://github.com/juanjosegl/projectflow-assistant" },
+            { label: "Resultados de la evaluación", href: "https://github.com/juanjosegl/projectflow-assistant/blob/main/eval/RESULTADOS.md" },
+          ],
+        },
+      ],
     },
     {
       id: "amshop",
@@ -184,7 +202,7 @@ const es = {
     { group: "Backend", items: "NestJS, Node.js, Laravel, APIs REST, Prisma, Swagger/OpenAPI" },
     { group: "Bases de datos", items: "PostgreSQL, MySQL, Redis, MongoDB" },
     { group: "QA y pruebas", items: "Playwright, Jest, Supertest, k6, pruebas E2E, de API y de carga, planes de prueba y reporte de defectos (ISTQB)" },
-    { group: "Automatización e IA", items: "n8n, Ollama, APIs de LLM compatibles con OpenAI, salidas estructuradas con JSON Schema, RAG, pgvector, Telegram Bot API" },
+    { group: "Automatización e IA", items: "n8n, Ollama, APIs de LLM compatibles con OpenAI, tool calling, servidores MCP, salidas estructuradas con JSON Schema, RAG, pgvector, Telegram Bot API" },
     { group: "DevOps", items: "Docker, Git, GitHub Actions, Linux, SSH, Vercel, Render" },
     { group: "Proyectos académicos", items: "Angular, Spring Boot, C# / ASP.NET, Unity (universidad y proyectos personales)" },
     { group: "Idiomas", items: "Español nativo, inglés A2 (lectura técnica)" },
@@ -246,6 +264,24 @@ const en: Content = {
         "NestJS REST API with 7 modules (kanban, invitations, notifications) and role permissions enforced on the server.",
         "JWT sessions with a rotating refresh token in an httpOnly cookie, stored as a hash, plus Google OAuth 2.0.",
         "CI on GitHub Actions with Jest unit tests and an end-to-end test against a real PostgreSQL database on every push.",
+      ],
+      extras: [
+        {
+          title: "AI assistant and MCP server (tool calling)",
+          summary:
+            "A Spanish-speaking assistant that answers questions about projects and makes changes in ProjectFlow by calling its API. The same tools are exposed as an MCP server for Claude Desktop or other clients.",
+          points: [
+            "8 tools (5 reads, 3 writes) that take names and resolve ids in code. No change runs without the user's confirmation, and there are no delete tools.",
+            "It signs in as the user, so the API enforces their role permissions: someone outside the team sees nothing and gets a 403.",
+            "Evaluated on 30 questions: it picks the right tool 97% of the time and the right arguments too 90% of the time, with a local LLM (Ollama, qwen2.5:7b) on CPU.",
+            "18 unit tests and 3 integration tests against the real API and the MCP server, run by GitHub Actions on every push.",
+          ],
+          stack: ["TypeScript", "MCP", "Tool calling", "Ollama", "LLM", "node:test", "GitHub Actions"],
+          links: [
+            { label: "Code and docs", href: "https://github.com/juanjosegl/projectflow-assistant" },
+            { label: "Evaluation results", href: "https://github.com/juanjosegl/projectflow-assistant/blob/main/eval/RESULTADOS.md" },
+          ],
+        },
       ],
     },
     {
@@ -343,7 +379,7 @@ const en: Content = {
     { group: "Backend", items: "NestJS, Node.js, Laravel, REST APIs, Prisma, Swagger/OpenAPI" },
     { group: "Databases", items: "PostgreSQL, MySQL, Redis, MongoDB" },
     { group: "QA and testing", items: "Playwright, Jest, Supertest, k6, E2E, API and load testing, test plans and defect reports (ISTQB)" },
-    { group: "Automation and AI", items: "n8n, Ollama, OpenAI-compatible LLM APIs, structured outputs with JSON Schema, RAG, pgvector, Telegram Bot API" },
+    { group: "Automation and AI", items: "n8n, Ollama, OpenAI-compatible LLM APIs, tool calling, MCP servers, structured outputs with JSON Schema, RAG, pgvector, Telegram Bot API" },
     { group: "DevOps", items: "Docker, Git, GitHub Actions, Linux, SSH, Vercel, Render" },
     { group: "Academic projects", items: "Angular, Spring Boot, C# / ASP.NET, Unity (university and personal projects)" },
     { group: "Spoken languages", items: "Spanish (native), English A2 (technical reading)" },
