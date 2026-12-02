@@ -39,16 +39,16 @@ const projectLinks: Record<string, { demo: string; docs: string; frontend: strin
 const es = {
   lang: "es",
   meta: {
-    title: "Juan José Gutiérrez Lasso · Full Stack Developer",
+    title: "Juan José Gutiérrez Lasso · Ingeniero de Sistemas · Full Stack Developer",
     description:
-      "Full Stack Developer en remoto: Vue.js, Laravel, NestJS y Next.js. Proyectos en vivo, experiencia y contacto.",
+      "Ingeniero de Sistemas y Full Stack Developer con 6 años desarrollando software web y de escritorio: Vue.js, NestJS, Laravel, Next.js, QA automatizado e IA. Proyectos en vivo, experiencia y contacto.",
   },
   nav: { projects: "Proyectos", experience: "Experiencia", contact: "Contacto", switchLabel: "English", switchHref: "/en/" },
   hero: {
     name: "Juan José Gutiérrez Lasso",
-    role: "Full Stack Developer en remoto",
+    role: "Ingeniero de Sistemas · Full Stack Developer",
     intro:
-      "Construyo interfaces en Vue.js y Next.js, APIs en NestJS y Laravel, automatizaciones con n8n e IA, y pruebas automatizadas con Playwright y k6. Llevo más de un año trabajando en productos para EE. UU. desde Popayán, Colombia, y busco mi próximo equipo remoto.",
+      "Llevo 6 años construyendo software web y de escritorio. Hoy trabajo en remoto para EE. UU. como único desarrollador frontend de una plataforma creada desde cero, diseño APIs seguras con NestJS y Laravel, automatizo pruebas con Playwright y k6, y construyo automatizaciones con IA. Desde Popayán, Colombia, busco un equipo remoto donde asumir retos grandes.",
     cv: "Descargar CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso.pdf",
     email: "Escribirme",
@@ -153,7 +153,7 @@ const es = {
     {
       id: "rednexus",
       name: "RedNexus",
-      tagline: "Red de apoyo académico con IA · Diplomado CloudForge AI 5.0",
+      tagline: "Red de apoyo académico con IA · Lideré un equipo de 5 personas",
       summary:
         "Proyecto en equipo de 5 personas que lideré de principio a fin. Un estudiante publica una duda por texto o nota de voz y una IA local propone a los 3 compañeros que mejor pueden ayudar, explicando por qué. La demo usa la IA de respaldo; entra con laura.demo@rednexus.dev y la contraseña demo12345.",
       image: "/projects/rednexus-candidates.jpg",
@@ -197,19 +197,19 @@ const es = {
   },
   skillsTitle: "Habilidades",
   skills: [
-    { group: "Lenguajes", items: "TypeScript, JavaScript, PHP, SQL, Python, Java, C#" },
-    { group: "Frontend", items: "Vue.js, React, Next.js, Tailwind CSS" },
-    { group: "Backend", items: "NestJS, Node.js, Laravel, APIs REST, Prisma, Swagger/OpenAPI" },
-    { group: "Bases de datos", items: "PostgreSQL, MySQL, Redis, MongoDB" },
+    { group: "Lenguajes", items: "TypeScript, JavaScript, PHP, Java, C#, Python, SQL" },
+    { group: "Frontend", items: "Vue.js, React, Next.js, Angular, Tailwind CSS" },
+    { group: "Backend", items: "NestJS, Node.js, Laravel, Spring Boot, ASP.NET, APIs REST, Prisma, Swagger/OpenAPI" },
+    { group: "Bases de datos", items: "PostgreSQL, MySQL, Redis, MongoDB, pgvector" },
     { group: "QA y pruebas", items: "Playwright, Jest, Supertest, k6, pruebas E2E, de API y de carga, planes de prueba y reporte de defectos (ISTQB)" },
     { group: "Automatización e IA", items: "n8n, Ollama, APIs de LLM compatibles con OpenAI, tool calling, servidores MCP, salidas estructuradas con JSON Schema, RAG, pgvector, Telegram Bot API" },
-    { group: "DevOps", items: "Docker, Git, GitHub Actions, Linux, SSH, Vercel, Render" },
-    { group: "Proyectos académicos", items: "Angular, Spring Boot, C# / ASP.NET, Unity (universidad y proyectos personales)" },
-    { group: "Idiomas", items: "Español nativo, inglés A2 (lectura técnica)" },
+    { group: "DevOps y nube", items: "Docker, Kubernetes, Argo CD, GitHub Actions, Git, Linux, SSH, Vercel, Render" },
+    { group: "Escritorio", items: "Aplicaciones de escritorio y videojuegos con Java, C# / .NET y Unity" },
+    { group: "Idiomas", items: "Español nativo · Inglés técnico de uso diario en código y documentación; conversación A2" },
   ],
   educationTitle: "Formación",
   education: [
-    { name: "Ingeniería de Sistemas", place: "Corporación Universitaria Comfacauca – Unicomfacauca", when: "2020 – abril 2027" },
+    { name: "Ingeniería de Sistemas", place: "Corporación Universitaria Comfacauca – Unicomfacauca", when: "2020 – 2026 · grado en abril de 2027" },
     { name: "Diplomado CloudForge AI 5.0: Cloud Native, DevSecOps, Kubernetes y MLOps", place: "Opción de grado", when: "2026" },
     { name: "Bachiller Técnico en Desarrollo de Software", place: "Colegio Técnico Comfacauca", when: "2019" },
     {
@@ -230,15 +230,15 @@ type Content = typeof es;
 const en: Content = {
   lang: "en",
   meta: {
-    title: "Juan José Gutiérrez Lasso · Full Stack Developer",
-    description: "Remote Full Stack Developer: Vue.js, Laravel, NestJS and Next.js. Live projects, experience and contact.",
+    title: "Juan José Gutiérrez Lasso · Systems Engineer · Full Stack Developer",
+    description: "Systems Engineer and Full Stack Developer with 6 years building web and desktop software: Vue.js, NestJS, Laravel, Next.js, QA automation and AI. Live projects, experience and contact.",
   },
   nav: { projects: "Projects", experience: "Experience", contact: "Contact", switchLabel: "Español", switchHref: "/" },
   hero: {
     name: "Juan José Gutiérrez Lasso",
-    role: "Remote Full Stack Developer",
+    role: "Systems Engineer · Full Stack Developer",
     intro:
-      "I build interfaces with Vue.js and Next.js, APIs with NestJS and Laravel, automations with n8n and AI, and automated tests with Playwright and k6. I've spent over a year working on products for US companies from Popayán, Colombia, and I'm looking for my next remote team.",
+      "I've been building web and desktop software for 6 years. I work remotely for US companies as the sole frontend developer of a platform built from scratch, design secure APIs with NestJS and Laravel, automate testing with Playwright and k6, and build AI automations. From Popayán, Colombia, I'm looking for a remote team where I can take on big challenges.",
     cv: "Download CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso-EN.pdf",
     email: "Email me",
@@ -333,7 +333,7 @@ const en: Content = {
     },
     {
       ...es.projects[2],
-      tagline: "AI-powered peer tutoring network · CloudForge AI 5.0 Diploma",
+      tagline: "AI-powered peer tutoring network · Led a 5-person team",
       summary:
         "A 5-person team project that I led from start to finish. A student posts a question as text or a voice note, and a local AI suggests the 3 classmates best able to help, explaining why. The demo runs the fallback AI; sign in with laura.demo@rednexus.dev and the password demo12345.",
       imageAlt: "Three classmates suggested by the RedNexus AI, each with a score and a sentence explaining why they can help",
@@ -374,19 +374,19 @@ const en: Content = {
   },
   skillsTitle: "Skills",
   skills: [
-    { group: "Languages", items: "TypeScript, JavaScript, PHP, SQL, Python, Java, C#" },
-    { group: "Frontend", items: "Vue.js, React, Next.js, Tailwind CSS" },
-    { group: "Backend", items: "NestJS, Node.js, Laravel, REST APIs, Prisma, Swagger/OpenAPI" },
-    { group: "Databases", items: "PostgreSQL, MySQL, Redis, MongoDB" },
+    { group: "Languages", items: "TypeScript, JavaScript, PHP, Java, C#, Python, SQL" },
+    { group: "Frontend", items: "Vue.js, React, Next.js, Angular, Tailwind CSS" },
+    { group: "Backend", items: "NestJS, Node.js, Laravel, Spring Boot, ASP.NET, REST APIs, Prisma, Swagger/OpenAPI" },
+    { group: "Databases", items: "PostgreSQL, MySQL, Redis, MongoDB, pgvector" },
     { group: "QA and testing", items: "Playwright, Jest, Supertest, k6, E2E, API and load testing, test plans and defect reports (ISTQB)" },
     { group: "Automation and AI", items: "n8n, Ollama, OpenAI-compatible LLM APIs, tool calling, MCP servers, structured outputs with JSON Schema, RAG, pgvector, Telegram Bot API" },
-    { group: "DevOps", items: "Docker, Git, GitHub Actions, Linux, SSH, Vercel, Render" },
-    { group: "Academic projects", items: "Angular, Spring Boot, C# / ASP.NET, Unity (university and personal projects)" },
-    { group: "Spoken languages", items: "Spanish (native), English A2 (technical reading)" },
+    { group: "DevOps and cloud", items: "Docker, Kubernetes, Argo CD, GitHub Actions, Git, Linux, SSH, Vercel, Render" },
+    { group: "Desktop", items: "Desktop applications and games with Java, C# / .NET and Unity" },
+    { group: "Spoken languages", items: "Spanish (native) · Daily technical English in code and documentation; conversation A2" },
   ],
   educationTitle: "Education",
   education: [
-    { name: "B.S. in Systems Engineering", place: "Corporación Universitaria Comfacauca – Unicomfacauca", when: "2020 – April 2027" },
+    { name: "B.S. in Systems Engineering", place: "Corporación Universitaria Comfacauca – Unicomfacauca", when: "2020 – 2026 · degree conferred April 2027" },
     { name: "CloudForge AI 5.0 Diploma: Cloud Native, DevSecOps, Kubernetes and MLOps", place: "Degree requirement", when: "2026" },
     { name: "Technical High School Diploma in Software Development", place: "Colegio Técnico Comfacauca", when: "2019" },
     {
