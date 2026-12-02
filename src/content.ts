@@ -48,7 +48,7 @@ const es = {
     name: "Juan José Gutiérrez Lasso",
     role: "Full Stack Developer en remoto",
     intro:
-      "Construyo interfaces en Vue.js y Next.js y APIs en NestJS y Laravel. Llevo más de un año trabajando en productos para EE. UU. desde Popayán, Colombia, y busco mi próximo equipo remoto.",
+      "Construyo interfaces en Vue.js y Next.js, APIs en NestJS y Laravel, y pruebas automatizadas con Playwright y k6. Llevo más de un año trabajando en productos para EE. UU. desde Popayán, Colombia, y busco mi próximo equipo remoto.",
     cv: "Descargar CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso.pdf",
     email: "Escribirme",
@@ -96,6 +96,23 @@ const es = {
       ],
       stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Docker", "Cloudinary"],
       links: projectLinks.amshop,
+      qa: {
+        title: "QA automatizado de AM Shop",
+        summary:
+          "Le hice a la tienda un ciclo completo de QA, como lo haría un equipo de calidad: plan de pruebas, automatización en tres niveles, pruebas de carga y reporte de defectos.",
+        points: [
+          "30 escenarios end-to-end en Playwright, en escritorio y móvil: registro, login, carrito, checkout y panel de administración. Page Object Model, selectores accesibles y datos propios por prueba.",
+          "89 pruebas de API con Jest y Supertest contra PostgreSQL y Redis reales, y pruebas de carga con k6: 0 errores en 15.600 peticiones y p95 por debajo de 250 ms con 170 usuarios concurrentes.",
+          "Encontré y documenté 10 defectos (2 de severidad alta) con pasos para reproducirlos, evidencia y causa raíz. Cada uno tiene su prueba de regresión.",
+          "Plan de pruebas e informe de resultados con técnicas ISTQB. GitHub Actions corre todo en cada push y publica los informes.",
+        ],
+        stack: ["Playwright", "Jest", "Supertest", "k6", "GitHub Actions", "ISTQB"],
+        links: [
+          { label: "Informe E2E (Playwright)", href: "https://juanjosegl.github.io/ecommerce-frontend/" },
+          { label: "Informes de API y carga", href: "https://juanjosegl.github.io/ecommerce-backend/" },
+          { label: "Plan de pruebas y defectos", href: "https://github.com/juanjosegl/ecommerce-frontend/tree/main/docs/qa" },
+        ],
+      },
     },
     {
       id: "rednexus",
@@ -148,7 +165,8 @@ const es = {
     { group: "Frontend", items: "Vue.js, React, Next.js, Tailwind CSS" },
     { group: "Backend", items: "NestJS, Node.js, Laravel, APIs REST, Prisma, Swagger/OpenAPI" },
     { group: "Bases de datos", items: "PostgreSQL, MySQL, Redis, MongoDB" },
-    { group: "DevOps y pruebas", items: "Docker, Git, GitHub Actions, Jest, Linux, SSH, Vercel, Render" },
+    { group: "QA y pruebas", items: "Playwright, Jest, Supertest, k6, pruebas E2E, de API y de carga, planes de prueba y reporte de defectos (ISTQB)" },
+    { group: "DevOps", items: "Docker, Git, GitHub Actions, Linux, SSH, Vercel, Render" },
     { group: "Proyectos académicos", items: "Angular, Spring Boot, C# / ASP.NET, Unity (universidad y proyectos personales)" },
     { group: "Idiomas", items: "Español nativo, inglés A2 (lectura técnica)" },
   ],
@@ -183,7 +201,7 @@ const en: Content = {
     name: "Juan José Gutiérrez Lasso",
     role: "Remote Full Stack Developer",
     intro:
-      "I build interfaces with Vue.js and Next.js and APIs with NestJS and Laravel. I've spent over a year working on products for US companies from Popayán, Colombia, and I'm looking for my next remote team.",
+      "I build interfaces with Vue.js and Next.js, APIs with NestJS and Laravel, and automated tests with Playwright and k6. I've spent over a year working on products for US companies from Popayán, Colombia, and I'm looking for my next remote team.",
     cv: "Download CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso-EN.pdf",
     email: "Email me",
@@ -222,6 +240,23 @@ const en: Content = {
         "The order lifecycle is a state machine, and a cron job cancels abandoned orders.",
         "Redis caching with database fallback, roles and permissions, and email or Google sign-in with account merging.",
       ],
+      qa: {
+        title: "Automated QA for AM Shop",
+        summary:
+          "I ran a full QA cycle on the store, the way a quality team would: a test plan, automation at three levels, load testing and defect reports.",
+        points: [
+          "30 Playwright end-to-end scenarios on desktop and mobile: sign-up, login, cart, checkout and the admin panel. Page Object Model, accessible selectors and per-test data.",
+          "89 API tests with Jest and Supertest against real PostgreSQL and Redis, plus k6 load tests: 0 errors across 15,600 requests and p95 under 250 ms with 170 concurrent users.",
+          "Found and documented 10 defects (2 high severity) with steps to reproduce, evidence and root cause. Each one has its own regression test.",
+          "Test plan and test summary report using ISTQB techniques. GitHub Actions runs everything on every push and publishes the reports.",
+        ],
+        stack: ["Playwright", "Jest", "Supertest", "k6", "GitHub Actions", "ISTQB"],
+        links: [
+          { label: "E2E report (Playwright)", href: "https://juanjosegl.github.io/ecommerce-frontend/" },
+          { label: "API and load-test reports", href: "https://juanjosegl.github.io/ecommerce-backend/" },
+          { label: "Test plan and defects", href: "https://github.com/juanjosegl/ecommerce-frontend/tree/main/docs/qa" },
+        ],
+      },
     },
     {
       ...es.projects[2],
@@ -270,7 +305,8 @@ const en: Content = {
     { group: "Frontend", items: "Vue.js, React, Next.js, Tailwind CSS" },
     { group: "Backend", items: "NestJS, Node.js, Laravel, REST APIs, Prisma, Swagger/OpenAPI" },
     { group: "Databases", items: "PostgreSQL, MySQL, Redis, MongoDB" },
-    { group: "DevOps and testing", items: "Docker, Git, GitHub Actions, Jest, Linux, SSH, Vercel, Render" },
+    { group: "QA and testing", items: "Playwright, Jest, Supertest, k6, E2E, API and load testing, test plans and defect reports (ISTQB)" },
+    { group: "DevOps", items: "Docker, Git, GitHub Actions, Linux, SSH, Vercel, Render" },
     { group: "Academic projects", items: "Angular, Spring Boot, C# / ASP.NET, Unity (university and personal projects)" },
     { group: "Spoken languages", items: "Spanish (native), English A2 (technical reading)" },
   ],
