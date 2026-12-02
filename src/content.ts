@@ -48,7 +48,7 @@ const es = {
     name: "Juan José Gutiérrez Lasso",
     role: "Full Stack Developer en remoto",
     intro:
-      "Construyo interfaces en Vue.js y Next.js, APIs en NestJS y Laravel, y pruebas automatizadas con Playwright y k6. Llevo más de un año trabajando en productos para EE. UU. desde Popayán, Colombia, y busco mi próximo equipo remoto.",
+      "Construyo interfaces en Vue.js y Next.js, APIs en NestJS y Laravel, automatizaciones con n8n e IA, y pruebas automatizadas con Playwright y k6. Llevo más de un año trabajando en productos para EE. UU. desde Popayán, Colombia, y busco mi próximo equipo remoto.",
     cv: "Descargar CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso.pdf",
     email: "Escribirme",
@@ -96,7 +96,24 @@ const es = {
       ],
       stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Docker", "Cloudinary"],
       links: projectLinks.amshop,
-      qa: {
+      extras: [
+        {
+          title: "Facturas de proveedores con IA (n8n)",
+          summary:
+            "Un flujo de n8n que pasa al inventario las facturas de los proveedores: se sube el PDF, una IA local lo lee y el stock queda sumado. Si algo no cuadra, una persona lo aprueba antes de tocar el inventario.",
+          points: [
+            "Un LLM local (Ollama con qwen2.5) transcribe la factura a JSON con un esquema fijo. El código valida las cuentas, busca cada línea en el catálogo por SKU y decide si se aplica sola o pasa a revisión.",
+            "Evaluado con 20 facturas de 3 proveedores con formatos distintos y errores a propósito: el 96 % de los campos leídos bien, 16 de 20 decisiones correctas (las otras 4 pidieron revisión de más) y ninguna factura con errores sumó stock sin revisión.",
+            "Página de revisión que propone el producto para las líneas sin código, aviso por Telegram, bloqueo de facturas duplicadas y reporte de las líneas que fallen.",
+            "16 pruebas automáticas de la lógica en GitHub Actions. El modelo se cambia por cualquier API compatible con OpenAI desde variables de entorno.",
+          ],
+          stack: ["n8n", "Ollama", "LLM", "JSON Schema", "Telegram Bot API", "Docker", "JavaScript"],
+          links: [
+            { label: "Código y documentación", href: "https://github.com/juanjosegl/amshop-n8n" },
+            { label: "Resultados de la evaluación", href: "https://github.com/juanjosegl/amshop-n8n/blob/main/eval/RESULTADOS.md" },
+          ],
+        },
+        {
         title: "QA automatizado de AM Shop",
         summary:
           "Le hice a la tienda un ciclo completo de QA, como lo haría un equipo de calidad: plan de pruebas, automatización en tres niveles, pruebas de carga y reporte de defectos.",
@@ -112,7 +129,8 @@ const es = {
           { label: "Informes de API y carga", href: "https://juanjosegl.github.io/ecommerce-backend/" },
           { label: "Plan de pruebas y defectos", href: "https://github.com/juanjosegl/ecommerce-frontend/tree/main/docs/qa" },
         ],
-      },
+        },
+      ],
     },
     {
       id: "rednexus",
@@ -166,6 +184,7 @@ const es = {
     { group: "Backend", items: "NestJS, Node.js, Laravel, APIs REST, Prisma, Swagger/OpenAPI" },
     { group: "Bases de datos", items: "PostgreSQL, MySQL, Redis, MongoDB" },
     { group: "QA y pruebas", items: "Playwright, Jest, Supertest, k6, pruebas E2E, de API y de carga, planes de prueba y reporte de defectos (ISTQB)" },
+    { group: "Automatización e IA", items: "n8n, Ollama, APIs de LLM compatibles con OpenAI, salidas estructuradas con JSON Schema, RAG, pgvector, Telegram Bot API" },
     { group: "DevOps", items: "Docker, Git, GitHub Actions, Linux, SSH, Vercel, Render" },
     { group: "Proyectos académicos", items: "Angular, Spring Boot, C# / ASP.NET, Unity (universidad y proyectos personales)" },
     { group: "Idiomas", items: "Español nativo, inglés A2 (lectura técnica)" },
@@ -201,7 +220,7 @@ const en: Content = {
     name: "Juan José Gutiérrez Lasso",
     role: "Remote Full Stack Developer",
     intro:
-      "I build interfaces with Vue.js and Next.js, APIs with NestJS and Laravel, and automated tests with Playwright and k6. I've spent over a year working on products for US companies from Popayán, Colombia, and I'm looking for my next remote team.",
+      "I build interfaces with Vue.js and Next.js, APIs with NestJS and Laravel, automations with n8n and AI, and automated tests with Playwright and k6. I've spent over a year working on products for US companies from Popayán, Colombia, and I'm looking for my next remote team.",
     cv: "Download CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso-EN.pdf",
     email: "Email me",
@@ -240,7 +259,24 @@ const en: Content = {
         "The order lifecycle is a state machine, and a cron job cancels abandoned orders.",
         "Redis caching with database fallback, roles and permissions, and email or Google sign-in with account merging.",
       ],
-      qa: {
+      extras: [
+        {
+          title: "AI-powered supplier invoices (n8n)",
+          summary:
+            "An n8n workflow that loads supplier invoices into inventory: upload the PDF, a local AI reads it and the stock is added. If anything doesn't add up, a person approves it before inventory changes.",
+          points: [
+            "A local LLM (Ollama with qwen2.5) transcribes the invoice into JSON with a fixed schema. Code checks the math, matches each line to the catalog by SKU and decides whether to apply it or send it to review.",
+            "Evaluated on 20 invoices from 3 suppliers with different layouts and planted errors: 96% of fields read correctly, 16 of 20 correct decisions (the other 4 asked for review unnecessarily), and no faulty invoice added stock without review.",
+            "Review page that suggests the product for lines without a code, Telegram notifications, duplicate-invoice protection and a report of any lines that fail.",
+            "16 automated tests of the logic on GitHub Actions. The model can be swapped for any OpenAI-compatible API through environment variables.",
+          ],
+          stack: ["n8n", "Ollama", "LLM", "JSON Schema", "Telegram Bot API", "Docker", "JavaScript"],
+          links: [
+            { label: "Code and docs", href: "https://github.com/juanjosegl/amshop-n8n" },
+            { label: "Evaluation results", href: "https://github.com/juanjosegl/amshop-n8n/blob/main/eval/RESULTADOS.md" },
+          ],
+        },
+        {
         title: "Automated QA for AM Shop",
         summary:
           "I ran a full QA cycle on the store, the way a quality team would: a test plan, automation at three levels, load testing and defect reports.",
@@ -256,7 +292,8 @@ const en: Content = {
           { label: "API and load-test reports", href: "https://juanjosegl.github.io/ecommerce-backend/" },
           { label: "Test plan and defects", href: "https://github.com/juanjosegl/ecommerce-frontend/tree/main/docs/qa" },
         ],
-      },
+        },
+      ],
     },
     {
       ...es.projects[2],
@@ -306,6 +343,7 @@ const en: Content = {
     { group: "Backend", items: "NestJS, Node.js, Laravel, REST APIs, Prisma, Swagger/OpenAPI" },
     { group: "Databases", items: "PostgreSQL, MySQL, Redis, MongoDB" },
     { group: "QA and testing", items: "Playwright, Jest, Supertest, k6, E2E, API and load testing, test plans and defect reports (ISTQB)" },
+    { group: "Automation and AI", items: "n8n, Ollama, OpenAI-compatible LLM APIs, structured outputs with JSON Schema, RAG, pgvector, Telegram Bot API" },
     { group: "DevOps", items: "Docker, Git, GitHub Actions, Linux, SSH, Vercel, Render" },
     { group: "Academic projects", items: "Angular, Spring Boot, C# / ASP.NET, Unity (university and personal projects)" },
     { group: "Spoken languages", items: "Spanish (native), English A2 (technical reading)" },
