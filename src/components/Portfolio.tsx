@@ -118,21 +118,21 @@ export default function Portfolio({ t }: { t: Content }) {
                       )}
                     </div>
                   </div>
-                  {p.qa && (
-                    <div className="space-y-4 rounded-md border border-line bg-panel p-5 sm:p-6 lg:col-span-2">
-                      <h4 className="text-lg font-semibold">{p.qa.title}</h4>
-                      <p className="leading-relaxed text-muted">{p.qa.summary}</p>
-                      <Points items={p.qa.points} />
-                      <Stack items={p.qa.stack} />
+                  {p.extras?.map((x) => (
+                    <div key={x.title} className="space-y-4 rounded-md border border-line bg-panel p-5 sm:p-6 lg:col-span-2">
+                      <h4 className="text-lg font-semibold">{x.title}</h4>
+                      <p className="leading-relaxed text-muted">{x.summary}</p>
+                      <Points items={x.points} />
+                      <Stack items={x.stack} />
                       <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-                        {p.qa.links.map((l) => (
+                        {x.links.map((l) => (
                           <a key={l.href} href={l.href} {...ext} className="py-2 underline hover:text-accent">
                             {l.label}
                           </a>
                         ))}
                       </div>
                     </div>
-                  )}
+                  ))}
                 </article>
               ))}
             </div>
