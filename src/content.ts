@@ -11,9 +11,10 @@ export const links = {
 export const apis = [
   { id: "projectflow", name: "ProjectFlow", url: "https://projectflow-api-iyet.onrender.com/api/v1/health" },
   { id: "amshop", name: "AM Shop", url: "https://am-shop-backend.onrender.com/health" },
+  { id: "rednexus", name: "RedNexus", url: "https://rednexus-api.onrender.com/api/health" },
 ] as const;
 
-const projectLinks = {
+const projectLinks: Record<string, { demo: string; docs: string; frontend: string; backend: string; platform?: string }> = {
   projectflow: {
     demo: "https://projectflow-web-rho.vercel.app",
     docs: "https://projectflow-api-iyet.onrender.com/api/docs",
@@ -25,6 +26,13 @@ const projectLinks = {
     docs: "https://am-shop-backend.onrender.com/api-docs",
     frontend: "https://github.com/juanjosegl/ecommerce-frontend",
     backend: "https://github.com/juanjosegl/ecommerce-backend",
+  },
+  rednexus: {
+    demo: "https://rednexus-web.onrender.com",
+    docs: "https://rednexus-api.onrender.com/api/docs",
+    frontend: "https://github.com/juanjosegl/RedNexus-Frontend",
+    backend: "https://github.com/juanjosegl/RedNexus-Backend",
+    platform: "https://github.com/juanjosegl/RedNexus-Platform",
   },
 };
 
@@ -55,7 +63,7 @@ const es = {
     seconds: "s",
   },
   projectsTitle: "Proyectos",
-  projectLabels: { demo: "Abrir demo", docs: "Documentación de la API", frontend: "Código del frontend", backend: "Código del backend" },
+  projectLabels: { demo: "Abrir demo", docs: "Documentación de la API", frontend: "Código del frontend", backend: "Código del backend", platform: "Código de la plataforma" },
   projects: [
     {
       id: "projectflow",
@@ -88,6 +96,23 @@ const es = {
       ],
       stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Docker", "Cloudinary"],
       links: projectLinks.amshop,
+    },
+    {
+      id: "rednexus",
+      name: "RedNexus",
+      tagline: "Red de apoyo académico con IA · Diplomado CloudForge AI 5.0",
+      summary:
+        "Proyecto en equipo de 5 personas que lideré de principio a fin. Un estudiante publica una duda por texto o nota de voz y una IA local propone a los 3 compañeros que mejor pueden ayudar, explicando por qué. La demo usa la IA de respaldo; entra con laura.demo@rednexus.dev y la contraseña demo12345.",
+      image: "/projects/rednexus-candidates.jpg",
+      imageAlt: "Tres compañeros propuestos por la IA de RedNexus, cada uno con su puntaje y una frase que explica por qué puede ayudar",
+      points: [
+        "Diseñé la arquitectura e implementé todo el worker de IA: una cola BullMQ que transcribe notas de voz con whisper.cpp, clasifica la duda con un LLM local (Ollama), busca por significado con pgvector y explica cada recomendación.",
+        "Si el LLM no responde, el worker no falla: reintenta, empareja por etiquetas y explica con una plantilla. El audio se descarta al transcribirlo (Ley 1581).",
+        "39 experimentos en MLflow sobre 100 solicitudes sintéticas: el compañero correcto queda entre los 3 propuestos en el 94 % de los casos, frente al 81 % de la configuración inicial. También armé un asistente de soporte con RAG que acierta el 83,3 % de 60 casos.",
+        "Plataforma: Kubernetes, GitOps con Argo CD, imágenes escaneadas y firmadas que Kyverno verifica, OpenTofu y trazas con OpenTelemetry y Grafana para un SLO de 30 s.",
+      ],
+      stack: ["NestJS", "Vue.js", "TypeScript", "PostgreSQL", "pgvector", "BullMQ", "Ollama", "whisper.cpp", "MLflow", "Kubernetes", "Argo CD"],
+      links: projectLinks.rednexus,
     },
   ],
   experienceTitle: "Experiencia",
@@ -173,7 +198,7 @@ const en: Content = {
     seconds: "s",
   },
   projectsTitle: "Projects",
-  projectLabels: { demo: "Open demo", docs: "API docs", frontend: "Frontend code", backend: "Backend code" },
+  projectLabels: { demo: "Open demo", docs: "API docs", frontend: "Frontend code", backend: "Backend code", platform: "Platform code" },
   projects: [
     {
       ...es.projects[0],
@@ -196,6 +221,19 @@ const en: Content = {
         "Each order is created in one transaction with auditable stock movements, with no overselling under concurrent purchases.",
         "The order lifecycle is a state machine, and a cron job cancels abandoned orders.",
         "Redis caching with database fallback, roles and permissions, and email or Google sign-in with account merging.",
+      ],
+    },
+    {
+      ...es.projects[2],
+      tagline: "AI-powered peer tutoring network · CloudForge AI 5.0 Diploma",
+      summary:
+        "A 5-person team project that I led from start to finish. A student posts a question as text or a voice note, and a local AI suggests the 3 classmates best able to help, explaining why. The demo runs the fallback AI; sign in with laura.demo@rednexus.dev and the password demo12345.",
+      imageAlt: "Three classmates suggested by the RedNexus AI, each with a score and a sentence explaining why they can help",
+      points: [
+        "Designed the architecture and built the entire AI worker: a BullMQ queue that transcribes voice notes with whisper.cpp, classifies the question with a local LLM (Ollama), searches by meaning with pgvector and explains each recommendation.",
+        "If the LLM is down, the worker doesn't fail: it retries, matches by tags and explains with a template. Audio is discarded once transcribed (Colombian data protection law).",
+        "39 MLflow experiments on 100 synthetic requests: the right helper lands in the top 3 in 94% of cases, up from 81% with the initial setup. I also built a RAG support assistant that answers 83.3% of 60 test cases correctly.",
+        "Platform: Kubernetes, GitOps with Argo CD, scanned and signed images verified by Kyverno, OpenTofu, and OpenTelemetry tracing with Grafana for a 30 s SLO.",
       ],
     },
   ],

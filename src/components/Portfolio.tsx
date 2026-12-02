@@ -111,6 +111,11 @@ export default function Portfolio({ t }: { t: Content }) {
                       <a href={p.links.backend} {...ext} className="py-2 underline hover:text-accent">
                         {t.projectLabels.backend}
                       </a>
+                      {p.links.platform && (
+                        <a href={p.links.platform} {...ext} className="py-2 underline hover:text-accent">
+                          {t.projectLabels.platform}
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>
