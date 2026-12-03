@@ -4,6 +4,8 @@ export const links = {
   email: "jjgutierrezlasso@gmail.com",
   github: "https://github.com/juanjosegl",
   linkedin: "https://www.linkedin.com/in/juanjosegl",
+  phone: "+57 322 636 6467",
+  whatsapp: "https://wa.me/573226366467",
   siteRepo: "https://github.com/juanjosegl/juanjosegl.github.io",
 };
 
@@ -63,7 +65,7 @@ const es = {
     seconds: "s",
   },
   projectsTitle: "Proyectos",
-  projectLabels: { demo: "Abrir demo", docs: "Documentación de la API", frontend: "Código del frontend", backend: "Código del backend", platform: "Código de la plataforma" },
+  projectLabels: { demo: "Abrir demo", docs: "Documentación de la API", frontend: "Código del frontend", backend: "Código del backend", platform: "Código de la plataforma", project: "Proyecto", extras: "Construido sobre" },
   projects: [
     {
       id: "projectflow",
@@ -220,7 +222,9 @@ const es = {
   ],
   contact: {
     title: "Contacto",
-    text: "¿Tienes una vacante remota o un proyecto en mente? Escríbeme y te respondo pronto.",
+    text: "¿Tienes una vacante remota o un proyecto en mente? Escríbeme por correo o WhatsApp y te respondo pronto.",
+    email: "Correo",
+    whatsapp: "WhatsApp",
   },
   footer: { built: "Sitio hecho con Next.js y publicado en GitHub Pages.", source: "Ver el código" },
 };
@@ -253,7 +257,7 @@ const en: Content = {
     seconds: "s",
   },
   projectsTitle: "Projects",
-  projectLabels: { demo: "Open demo", docs: "API docs", frontend: "Frontend code", backend: "Backend code", platform: "Platform code" },
+  projectLabels: { demo: "Open demo", docs: "API docs", frontend: "Frontend code", backend: "Backend code", platform: "Platform code", project: "Project", extras: "Built on top of" },
   projects: [
     {
       ...es.projects[0],
@@ -397,7 +401,9 @@ const en: Content = {
   ],
   contact: {
     title: "Contact",
-    text: "Have a remote role or a project in mind? Send me an email and I'll get back to you soon.",
+    text: "Have a remote role or a project in mind? Email me or message me on WhatsApp and I'll get back to you soon.",
+    email: "Email",
+    whatsapp: "WhatsApp",
   },
   footer: { built: "Built with Next.js and hosted on GitHub Pages.", source: "View source" },
 };
