@@ -42,6 +42,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* keeps anchored section titles clear of the sticky header */
+  scroll-padding-top: 4.5rem;
 }
 
 body {

@@ -31,7 +31,7 @@ function Points({ items }: { items: readonly string[] }) {
 export default function Portfolio({ t }: { t: Content }) {
   return (
     <div lang={t.lang} className="flex min-h-full flex-col">
-      <header className="border-b border-line">
+      <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur">
         <nav aria-label={t.lang === "es" ? "Principal" : "Main"} className={`${wrap} flex items-center justify-between gap-4 py-4 text-sm`}>
           <a href="#top" className="font-semibold">
             Juan José Gutiérrez
@@ -77,62 +77,77 @@ export default function Portfolio({ t }: { t: Content }) {
           <ApiStatus t={t.status} />
         </section>
 
-        <section id="proyectos" aria-labelledby="proyectos-title" className="border-t border-line py-14 sm:py-20">
+        <section id="proyectos" aria-labelledby="proyectos-title" className="border-t border-line bg-panel py-14 sm:py-20">
           <div className={wrap}>
             <h2 id="proyectos-title" className={sectionTitle}>
               {t.projectsTitle}
             </h2>
-            <div className="mt-10 space-y-16">
-              {t.projects.map((p) => (
-                <article key={p.id} aria-labelledby={`${p.id}-title`} className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
-                  <a href={p.links.demo} {...ext} className="block self-start overflow-hidden rounded-md border border-line">
-                    <Image src={p.image} alt={p.imageAlt} width={1440} height={900} className="h-auto w-full" />
-                  </a>
-                  <div className="space-y-5">
-                    <div>
-                      <h3 id={`${p.id}-title`} className="text-2xl font-semibold">
-                        {p.name}
-                      </h3>
-                      <p className="mt-1 font-medium text-accent">{p.tagline}</p>
-                    </div>
-                    <p className="leading-relaxed text-muted">{p.summary}</p>
-                    <Points items={p.points} />
-                    <Stack items={p.stack} />
-                    <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm font-medium">
-                      <a href={p.links.demo} {...ext} className="rounded-md bg-accent px-3.5 py-2 text-paper hover:opacity-90">
-                        {t.projectLabels.demo}
-                      </a>
-                      <a href={p.links.docs} {...ext} className="py-2 underline hover:text-accent">
-                        {t.projectLabels.docs}
-                      </a>
-                      <a href={p.links.frontend} {...ext} className="py-2 underline hover:text-accent">
-                        {t.projectLabels.frontend}
-                      </a>
-                      <a href={p.links.backend} {...ext} className="py-2 underline hover:text-accent">
-                        {t.projectLabels.backend}
-                      </a>
-                      {p.links.platform && (
-                        <a href={p.links.platform} {...ext} className="py-2 underline hover:text-accent">
-                          {t.projectLabels.platform}
+            <div className="mt-10 space-y-12">
+              {t.projects.map((p, i) => (
+                <article key={p.id} aria-labelledby={`${p.id}-title`} className="overflow-hidden rounded-xl border border-line bg-paper shadow-sm">
+                  <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[1.15fr_1fr]">
+                    <a href={p.links.demo} {...ext} className="block self-start overflow-hidden rounded-md border border-line">
+                      <Image src={p.image} alt={p.imageAlt} width={1440} height={900} className="h-auto w-full" />
+                    </a>
+                    <div className="space-y-5">
+                      <div>
+                        <p className="font-mono text-xs font-semibold tracking-widest text-muted uppercase">
+                          {t.projectLabels.project} {String(i + 1).padStart(2, "0")}
+                        </p>
+                        <h3 id={`${p.id}-title`} className="mt-1 text-2xl font-semibold">
+                          {p.name}
+                        </h3>
+                        <p className="mt-1 font-medium text-accent">{p.tagline}</p>
+                      </div>
+                      <p className="leading-relaxed text-muted">{p.summary}</p>
+                      <Points items={p.points} />
+                      <Stack items={p.stack} />
+                      <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm font-medium">
+                        <a href={p.links.demo} {...ext} className="rounded-md bg-accent px-3.5 py-2 text-paper hover:opacity-90">
+                          {t.projectLabels.demo}
                         </a>
-                      )}
+                        <a href={p.links.docs} {...ext} className="py-2 underline hover:text-accent">
+                          {t.projectLabels.docs}
+                        </a>
+                        <a href={p.links.frontend} {...ext} className="py-2 underline hover:text-accent">
+                          {t.projectLabels.frontend}
+                        </a>
+                        <a href={p.links.backend} {...ext} className="py-2 underline hover:text-accent">
+                          {t.projectLabels.backend}
+                        </a>
+                        {p.links.platform && (
+                          <a href={p.links.platform} {...ext} className="py-2 underline hover:text-accent">
+                            {t.projectLabels.platform}
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
-                  {p.extras?.map((x) => (
-                    <div key={x.title} className="space-y-4 rounded-md border border-line bg-panel p-5 sm:p-6 lg:col-span-2">
-                      <h4 className="text-lg font-semibold">{x.title}</h4>
-                      <p className="leading-relaxed text-muted">{x.summary}</p>
-                      <Points items={x.points} />
-                      <Stack items={x.stack} />
-                      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-                        {x.links.map((l) => (
-                          <a key={l.href} href={l.href} {...ext} className="py-2 underline hover:text-accent">
-                            {l.label}
-                          </a>
+                  {p.extras && (
+                    <div className="border-t border-line bg-panel/60 p-5 sm:p-8">
+                      <p className="flex items-center gap-3 text-sm font-semibold text-muted">
+                        <span aria-hidden className="h-px w-6 bg-accent" />
+                        {t.projectLabels.extras} {p.name}
+                      </p>
+                      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+                        {p.extras.map((x) => (
+                          <div key={x.title} className="space-y-4 rounded-lg border border-l-4 border-line border-l-accent bg-paper p-5 sm:p-6 lg:only:col-span-2">
+                            <h4 className="text-lg font-semibold">{x.title}</h4>
+                            <p className="leading-relaxed text-muted">{x.summary}</p>
+                            <Points items={x.points} />
+                            <Stack items={x.stack} />
+                            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                              {x.links.map((l) => (
+                                <a key={l.href} href={l.href} {...ext} className="py-2 underline hover:text-accent">
+                                  {l.label}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </div>
-                  ))}
+                  )}
                 </article>
               ))}
             </div>
@@ -200,23 +215,24 @@ export default function Portfolio({ t }: { t: Content }) {
               {t.contact.title}
             </h2>
             <p className="mt-3 max-w-[55ch] text-lg text-muted">{t.contact.text}</p>
-            <a
-              href={`mailto:${links.email}`}
-              className="mt-6 inline-block text-xl font-semibold break-all text-accent underline sm:text-3xl"
-            >
-              {links.email}
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {[
+                { label: t.contact.email, value: links.email, href: `mailto:${links.email}` },
+                { label: t.contact.whatsapp, value: links.phone, href: links.whatsapp, ...ext },
+                { label: "LinkedIn", value: "linkedin.com/in/juanjosegl", href: links.linkedin, ...ext },
+                { label: "GitHub", value: "github.com/juanjosegl", href: links.github, ...ext },
+              ].map(({ label, value, ...a }) => (
+                <li key={label}>
+                  <a {...a} className="block rounded-lg border border-line bg-paper p-5 transition-colors hover:border-accent">
+                    <span className="block text-sm text-muted">{label}</span>
+                    <span className="mt-1 block font-semibold break-all text-accent sm:text-lg">{value}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href={t.hero.cvFile} download className="mt-6 inline-block rounded-md bg-accent px-4 py-2.5 font-medium text-paper hover:opacity-90">
+              {t.hero.cv}
             </a>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium">
-              <a href={links.linkedin} {...ext} className="underline hover:text-accent">
-                LinkedIn
-              </a>
-              <a href={links.github} {...ext} className="underline hover:text-accent">
-                GitHub
-              </a>
-              <a href={t.hero.cvFile} download className="underline hover:text-accent">
-                {t.hero.cv}
-              </a>
-            </div>
           </div>
         </section>
       </main>
