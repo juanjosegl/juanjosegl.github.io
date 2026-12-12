@@ -43,7 +43,7 @@ const es = {
   meta: {
     title: "Juan José Gutiérrez Lasso · Ingeniero de Sistemas · Desarrollador Full Stack",
     description:
-      "Ingeniero de Sistemas y desarrollador Full Stack con 6 años desarrollando software web y de escritorio: Vue.js, NestJS, Laravel, Next.js, QA automatizado e IA. Proyectos en vivo, experiencia y contacto.",
+      "Ingeniero de Sistemas y desarrollador Full Stack con 6 años construyendo software web y de escritorio: Vue.js, React, NestJS, Laravel, PostgreSQL, QA automatizado e IA. Proyectos en vivo, experiencia y contacto.",
   },
   nav: { projects: "Proyectos", experience: "Experiencia", contact: "Contacto", switchLabel: "English", switchHref: "/en/" },
   hero: {
@@ -235,14 +235,14 @@ const en: Content = {
   lang: "en",
   meta: {
     title: "Juan José Gutiérrez Lasso · Systems Engineer · Full Stack Developer",
-    description: "Systems Engineer and Full Stack Developer with 6 years building web and desktop software: Vue.js, NestJS, Laravel, Next.js, QA automation and AI. Live projects, experience and contact.",
+    description: "Systems Engineer and Full Stack Developer with 6 years building web and desktop software: Vue.js, React, NestJS, Laravel, PostgreSQL, QA automation and AI. Live projects, experience and contact.",
   },
   nav: { projects: "Projects", experience: "Experience", contact: "Contact", switchLabel: "Español", switchHref: "/" },
   hero: {
     name: "Juan José Gutiérrez Lasso",
     role: "Systems Engineer · Full Stack Developer",
     intro:
-      "I've been building web and desktop software for 6 years. I work remotely for US companies as the sole frontend developer of a platform built from scratch, design secure APIs with NestJS and Laravel, automate testing with Playwright and k6, and build AI automations. I live in Popayán, Colombia, and I'm looking for a team where I can take on big challenges, remote or on-site: I'm open to relocating.",
+      "I've been building web and desktop software for 6 years. I work remotely for a US company as the sole frontend developer of a platform built from scratch, design secure APIs with NestJS and Laravel, automate testing with Playwright and k6, and build AI automations. I live in Popayán, Colombia, and I'm looking for a team where I can take on big challenges, remote or on-site: I'm open to relocating.",
     cv: "Download CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso-EN.pdf",
     email: "Email me",
