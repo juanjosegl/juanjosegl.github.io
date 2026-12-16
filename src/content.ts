@@ -50,7 +50,7 @@ const es = {
     name: "Juan José Gutiérrez Lasso",
     role: "Ingeniero de Sistemas · Desarrollador Full Stack",
     intro:
-      "Llevo 6 años construyendo software web y de escritorio. Hoy trabajo en remoto para EE. UU. como único desarrollador frontend de una plataforma creada desde cero, diseño APIs seguras con NestJS y Laravel, automatizo pruebas con Playwright y k6, y construyo automatizaciones con IA. Vivo en Popayán, Colombia, y busco un equipo donde asumir retos grandes, en remoto o presencial: tengo disponibilidad para trasladarme.",
+      "Llevo 6 años construyendo software web y de escritorio y trabajo como desarrollador desde 2022: como freelance desarrollo aplicaciones por encargo y en remoto para EE. UU. soy el único desarrollador frontend de una plataforma creada desde cero. Diseño APIs seguras con NestJS y Laravel, automatizo pruebas con Playwright y k6, y construyo automatizaciones con IA. Vivo en Popayán, Colombia, y busco un equipo donde asumir retos grandes, en remoto o presencial: tengo disponibilidad para trasladarme.",
     cv: "Descargar CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso.pdf",
     email: "Escribirme",
@@ -197,6 +197,16 @@ const es = {
       },
     ],
   },
+  freelance: {
+    role: "Desarrollador Full Stack Freelance",
+    company: "Clientes particulares",
+    where: "Remoto",
+    when: "2022 – hoy",
+    points: [
+      "Desarrollo por encargo aplicaciones web completas de principio a fin: modelo de base de datos, CRUD, autenticación con OAuth 2.0 e interfaz.",
+      "Acuerdo el alcance, el plazo y la entrega con cada cliente y trabajo de forma remota y autónoma.",
+    ],
+  },
   skillsTitle: "Habilidades",
   skills: [
     { group: "Lenguajes", items: "TypeScript, JavaScript, PHP, Java, C#, Python, SQL, HTML5, CSS3" },
@@ -211,7 +221,7 @@ const es = {
   ],
   educationTitle: "Formación",
   education: [
-    { name: "Ingeniería de Sistemas", place: "Corporación Universitaria Comfacauca – Unicomfacauca", when: "2020 – 2026 · grado en abril de 2027" },
+    { name: "Ingeniería de Sistemas", place: "Corporación Universitaria Comfacauca – Unicomfacauca", when: "2020 – 2026 · terminado, título en trámite" },
     { name: "Diplomado CloudForge AI 5.0: Cloud Native, DevSecOps, Kubernetes y MLOps", place: "Opción de grado", when: "2026" },
     { name: "Bachiller Técnico en Desarrollo de Software", place: "Colegio Técnico Comfacauca", when: "2019" },
     {
@@ -242,7 +252,7 @@ const en: Content = {
     name: "Juan José Gutiérrez Lasso",
     role: "Systems Engineer · Full Stack Developer",
     intro:
-      "I've been building web and desktop software for 6 years. I work remotely for a US company as the sole frontend developer of a platform built from scratch, design secure APIs with NestJS and Laravel, automate testing with Playwright and k6, and build AI automations. I live in Popayán, Colombia, and I'm looking for a team where I can take on big challenges, remote or on-site: I'm open to relocating.",
+      "I've been building web and desktop software for 6 years and working as a developer since 2022: as a freelancer I build custom applications, and I work remotely for a US company as the sole frontend developer of a platform built from scratch. I design secure APIs with NestJS and Laravel, automate testing with Playwright and k6, and build AI automations. I live in Popayán, Colombia, and I'm looking for a team where I can take on big challenges, remote or on-site: I'm open to relocating.",
     cv: "Download CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso-EN.pdf",
     email: "Email me",
@@ -376,6 +386,16 @@ const en: Content = {
       },
     ],
   },
+  freelance: {
+    role: "Freelance Full Stack Developer",
+    company: "Private clients",
+    where: "Remote",
+    when: "2022 – present",
+    points: [
+      "Build complete custom web applications end to end: database model, CRUD, OAuth 2.0 authentication and user interface.",
+      "Agree scope, deadline and delivery with each client, working remotely and independently.",
+    ],
+  },
   skillsTitle: "Skills",
   skills: [
     { group: "Languages", items: "TypeScript, JavaScript, PHP, Java, C#, Python, SQL, HTML5, CSS3" },
@@ -390,7 +410,7 @@ const en: Content = {
   ],
   educationTitle: "Education",
   education: [
-    { name: "B.S. in Systems Engineering", place: "Corporación Universitaria Comfacauca – Unicomfacauca", when: "2020 – 2026 · degree conferred April 2027" },
+    { name: "B.S. in Systems Engineering", place: "Corporación Universitaria Comfacauca – Unicomfacauca", when: "2020 – 2026 · completed, degree in process" },
     { name: "CloudForge AI 5.0 Diploma: Cloud Native, DevSecOps, Kubernetes and MLOps", place: "Degree requirement", when: "2026" },
     { name: "Technical High School Diploma in Software Development", place: "Colegio Técnico Comfacauca", when: "2019" },
     {
