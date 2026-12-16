@@ -175,6 +175,15 @@ export default function Portfolio({ t }: { t: Content }) {
                   </div>
                 ))}
               </div>
+              <div>
+                <p className="text-lg font-semibold">{t.freelance.role}</p>
+                <p className="font-medium text-accent">{t.freelance.company}</p>
+                <p className="mt-1 text-sm text-muted">{t.freelance.where}</p>
+                <p className="text-sm text-muted">{t.freelance.when}</p>
+              </div>
+              <div className="border-l-2 border-accent pl-5">
+                <Points items={t.freelance.points} />
+              </div>
             </div>
           </div>
         </section>
