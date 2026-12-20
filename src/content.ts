@@ -17,6 +17,12 @@ export const apis = [
 ] as const;
 
 const projectLinks: Record<string, { demo: string; docs: string; frontend: string; backend: string; platform?: string }> = {
+  radar: {
+    demo: "https://d2hm7z6t1rqhcq.cloudfront.net/",
+    docs: "https://github.com/juanjosegl/radar-empleo#arquitectura",
+    frontend: "https://github.com/juanjosegl/radar-empleo/tree/main/frontend",
+    backend: "https://github.com/juanjosegl/radar-empleo/tree/main/backend",
+  },
   projectflow: {
     demo: "https://projectflow-web-rho.vercel.app",
     docs: "https://projectflow-api-iyet.onrender.com/api/docs",
@@ -43,14 +49,14 @@ const es = {
   meta: {
     title: "Juan José Gutiérrez Lasso · Ingeniero de Sistemas · Desarrollador Full Stack",
     description:
-      "Ingeniero de Sistemas y desarrollador Full Stack con 6 años construyendo software web y de escritorio: Vue.js, React, NestJS, Laravel, PostgreSQL, QA automatizado e IA. Proyectos en vivo, experiencia y contacto.",
+      "Ingeniero de Sistemas y desarrollador Full Stack con 6 años construyendo software web y de escritorio: Vue.js, React, NestJS, Laravel, PostgreSQL, AWS serverless, QA automatizado e IA. Proyectos en vivo, experiencia y contacto.",
   },
   nav: { projects: "Proyectos", experience: "Experiencia", contact: "Contacto", switchLabel: "English", switchHref: "/en/" },
   hero: {
     name: "Juan José Gutiérrez Lasso",
     role: "Ingeniero de Sistemas · Desarrollador Full Stack",
     intro:
-      "Llevo 6 años construyendo software web y de escritorio y trabajo como desarrollador desde 2022: como freelance desarrollo aplicaciones por encargo y en remoto para EE. UU. soy el único desarrollador frontend de una plataforma creada desde cero. Diseño APIs seguras con NestJS y Laravel, automatizo pruebas con Playwright y k6, y construyo automatizaciones con IA. Vivo en Popayán, Colombia, y busco un equipo donde asumir retos grandes, en remoto o presencial: tengo disponibilidad para trasladarme.",
+      "Llevo 6 años construyendo software web y de escritorio y trabajo como desarrollador desde 2022: como freelance desarrollo aplicaciones por encargo y en remoto para EE. UU. soy el único desarrollador frontend de una plataforma creada desde cero. Diseño APIs seguras con NestJS y Laravel, despliego servicios serverless en AWS, automatizo pruebas con Playwright y k6, y construyo automatizaciones con IA. Vivo en Popayán, Colombia, y busco un equipo donde asumir retos grandes, en remoto o presencial: tengo disponibilidad para trasladarme.",
     cv: "Descargar CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso.pdf",
     email: "Escribirme",
@@ -67,6 +73,23 @@ const es = {
   projectsTitle: "Proyectos",
   projectLabels: { demo: "Abrir demo", docs: "Documentación de la API", frontend: "Código del frontend", backend: "Código del backend", platform: "Código de la plataforma", project: "Proyecto", extras: "Construido sobre" },
   projects: [
+    {
+      id: "radar",
+      name: "Radar de empleo",
+      tagline: "Buscador de empleo serverless en AWS, con IA",
+      summary:
+        "Busca ofertas por mí: cada 2 horas revisa las nuevas, las puntúa contra mi perfil y me avisa por Telegram de las que encajan. El panel es público: cualquiera puede cargar su CV y ver las ofertas puntuadas con su propio perfil.",
+      image: "/projects/radar-empleo-panel.jpg",
+      imageAlt: "Panel de Radar de empleo con las ofertas activas, las que superan el umbral y un radar que ubica cada oferta según su puntaje",
+      points: [
+        "Arquitectura serverless definida con AWS SAM: EventBridge Scheduler, Lambdas en Node.js, una API en NestJS sobre Lambda detrás de API Gateway, DynamoDB de tabla única, Cognito, S3 privado con CloudFront y alarmas de CloudWatch con SNS.",
+        "Revisa unas 960 ofertas en 12 segundos y las puntúa con reglas que explican cada punto. Las que superan el umbral llegan por Telegram.",
+        "Quien carga su CV lo procesa en su propio navegador con el mismo motor de puntaje de la Lambda y, si lo pide, una IA de embeddings (multilingual-e5-small) mide la afinidad con cada oferta. El CV nunca sale de su equipo.",
+        "CI/CD con GitHub Actions y OIDC, sin claves de AWS guardadas, y 53 pruebas automáticas. Costo 0 USD dentro de la capa gratuita, con alerta de presupuesto en 1 USD.",
+      ],
+      stack: ["AWS Lambda", "DynamoDB", "API Gateway", "CloudFront", "Cognito", "AWS SAM", "NestJS", "React", "TypeScript", "Embeddings", "GitHub Actions"],
+      links: projectLinks.radar,
+    },
     {
       id: "projectflow",
       name: "ProjectFlow",
@@ -214,8 +237,8 @@ const es = {
     { group: "Backend", items: "NestJS, Node.js, Laravel, Spring Boot, ASP.NET, APIs REST, microservicios, Prisma, Swagger/OpenAPI" },
     { group: "Bases de datos", items: "PostgreSQL, MySQL, SQL Server, Redis, MongoDB, pgvector" },
     { group: "QA y pruebas", items: "Playwright, Selenium, JMeter, Jest, Supertest, Postman, k6, pruebas E2E, de API y de carga, pruebas funcionales y de regresión, casos y planes de prueba y reporte de defectos (ISTQB)" },
-    { group: "Automatización e IA", items: "n8n, Ollama, APIs de LLM compatibles con OpenAI, tool calling, servidores MCP, salidas estructuradas con JSON Schema, RAG, pgvector, Telegram Bot API" },
-    { group: "DevOps y nube", items: "Docker, Kubernetes, Argo CD, CI/CD con GitHub Actions, Git, Scrum, Linux, SSH, Vercel, Render" },
+    { group: "Automatización e IA", items: "n8n, Ollama, APIs de LLM compatibles con OpenAI, tool calling, servidores MCP, salidas estructuradas con JSON Schema, RAG, embeddings, pgvector, Telegram Bot API" },
+    { group: "DevOps y nube", items: "AWS (Lambda, DynamoDB, API Gateway, S3, CloudFront, Cognito, EventBridge, CloudWatch), AWS SAM / CloudFormation, Docker, Kubernetes, Argo CD, CI/CD con GitHub Actions, Git, Scrum, Linux, SSH, Vercel, Render" },
     { group: "Escritorio", items: "Aplicaciones de escritorio y videojuegos con Java, C# / .NET y Unity" },
     { group: "Idiomas", items: "Español nativo · Inglés técnico de uso diario en código y documentación; conversación A2" },
   ],
@@ -245,14 +268,14 @@ const en: Content = {
   lang: "en",
   meta: {
     title: "Juan José Gutiérrez Lasso · Systems Engineer · Full Stack Developer",
-    description: "Systems Engineer and Full Stack Developer with 6 years building web and desktop software: Vue.js, React, NestJS, Laravel, PostgreSQL, QA automation and AI. Live projects, experience and contact.",
+    description: "Systems Engineer and Full Stack Developer with 6 years building web and desktop software: Vue.js, React, NestJS, Laravel, PostgreSQL, AWS serverless, QA automation and AI. Live projects, experience and contact.",
   },
   nav: { projects: "Projects", experience: "Experience", contact: "Contact", switchLabel: "Español", switchHref: "/" },
   hero: {
     name: "Juan José Gutiérrez Lasso",
     role: "Systems Engineer · Full Stack Developer",
     intro:
-      "I've been building web and desktop software for 6 years and working as a developer since 2022: as a freelancer I build custom applications, and I work remotely for a US company as the sole frontend developer of a platform built from scratch. I design secure APIs with NestJS and Laravel, automate testing with Playwright and k6, and build AI automations. I live in Popayán, Colombia, and I'm looking for a team where I can take on big challenges, remote or on-site: I'm open to relocating.",
+      "I've been building web and desktop software for 6 years and working as a developer since 2022: as a freelancer I build custom applications, and I work remotely for a US company as the sole frontend developer of a platform built from scratch. I design secure APIs with NestJS and Laravel, deploy serverless services on AWS, automate testing with Playwright and k6, and build AI automations. I live in Popayán, Colombia, and I'm looking for a team where I can take on big challenges, remote or on-site: I'm open to relocating.",
     cv: "Download CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso-EN.pdf",
     email: "Email me",
@@ -271,6 +294,20 @@ const en: Content = {
   projects: [
     {
       ...es.projects[0],
+      name: "Job Radar",
+      tagline: "Serverless job finder on AWS, with AI",
+      summary:
+        "It looks for jobs for me: every 2 hours it checks new listings, scores them against my profile and sends me the ones that fit on Telegram. The dashboard is public: anyone can load their CV and see the listings scored against their own profile.",
+      imageAlt: "Job Radar dashboard with active listings, the ones above the threshold and a radar that places each listing by its score",
+      points: [
+        "Serverless architecture defined with AWS SAM: EventBridge Scheduler, Node.js Lambdas, a NestJS API on Lambda behind API Gateway, single-table DynamoDB, Cognito, a private S3 bucket behind CloudFront, and CloudWatch alarms with SNS.",
+        "It reviews about 960 listings in 12 seconds and scores them with rules that explain every point. The ones above the threshold arrive on Telegram.",
+        "A visitor's CV is processed in their own browser with the same scoring engine the Lambda uses and, if they ask, an embeddings model (multilingual-e5-small) measures how well it matches each listing. The CV never leaves their device.",
+        "CI/CD with GitHub Actions and OIDC, no AWS keys stored, and 53 automated tests. Zero cost within the AWS free tier, with a budget alert at 1 USD.",
+      ],
+    },
+    {
+      ...es.projects[1],
       tagline: "Project manager for teams",
       summary: "Kanban boards, roles, invitations and notifications. You get into a demo team with one click, no sign-up.",
       imageAlt: "ProjectFlow dashboard with tasks by status and recent activity",
@@ -299,7 +336,7 @@ const en: Content = {
       ],
     },
     {
-      ...es.projects[1],
+      ...es.projects[2],
       tagline: "Online store with an admin panel",
       summary:
         "Catalog, cart and checkout on top of an API that protects stock. The sign-in page includes test accounts for a customer and an admin.",
@@ -346,7 +383,7 @@ const en: Content = {
       ],
     },
     {
-      ...es.projects[2],
+      ...es.projects[3],
       tagline: "AI-powered peer tutoring network · Led a 5-person team",
       summary:
         "A 5-person team project that I led from start to finish. A student posts a question as text or a voice note, and a local AI suggests the 3 classmates best able to help, explaining why. The demo runs the fallback AI; sign in with laura.demo@rednexus.dev and the password demo12345.",
@@ -403,8 +440,8 @@ const en: Content = {
     { group: "Backend", items: "NestJS, Node.js, Laravel, Spring Boot, ASP.NET, REST APIs, microservices, Prisma, Swagger/OpenAPI" },
     { group: "Databases", items: "PostgreSQL, MySQL, SQL Server, Redis, MongoDB, pgvector" },
     { group: "QA and testing", items: "Playwright, Selenium, JMeter, Jest, Supertest, Postman, k6, E2E, API and load testing, functional and regression testing, test cases, test plans and defect reports (ISTQB)" },
-    { group: "Automation and AI", items: "n8n, Ollama, OpenAI-compatible LLM APIs, tool calling, MCP servers, structured outputs with JSON Schema, RAG, pgvector, Telegram Bot API" },
-    { group: "DevOps and cloud", items: "Docker, Kubernetes, Argo CD, CI/CD with GitHub Actions, Git, Scrum, Linux, SSH, Vercel, Render" },
+    { group: "Automation and AI", items: "n8n, Ollama, OpenAI-compatible LLM APIs, tool calling, MCP servers, structured outputs with JSON Schema, RAG, embeddings, pgvector, Telegram Bot API" },
+    { group: "DevOps and cloud", items: "AWS (Lambda, DynamoDB, API Gateway, S3, CloudFront, Cognito, EventBridge, CloudWatch), AWS SAM / CloudFormation, Docker, Kubernetes, Argo CD, CI/CD with GitHub Actions, Git, Scrum, Linux, SSH, Vercel, Render" },
     { group: "Desktop", items: "Desktop applications and games with Java, C# / .NET and Unity" },
     { group: "Spoken languages", items: "Spanish (native) · Daily technical English in code and documentation; conversation A2" },
   ],
