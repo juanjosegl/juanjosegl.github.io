@@ -187,9 +187,9 @@ const es = {
         summary:
           "Le hice a la tienda un ciclo completo de QA, como lo haría un equipo de calidad: plan de pruebas, automatización en tres niveles, pruebas de carga y reporte de defectos.",
         points: [
-          "30 escenarios end-to-end en Playwright, en escritorio y móvil: registro, login, carrito, checkout y panel de administración. Page Object Model, selectores accesibles y datos propios por prueba.",
-          "89 pruebas de API con Jest y Supertest contra PostgreSQL y Redis reales, y pruebas de carga con k6: 0 errores en 15.600 peticiones y p95 por debajo de 250 ms con 170 usuarios concurrentes.",
-          "Encontré y documenté 10 defectos (2 de severidad alta) con pasos para reproducirlos, evidencia y causa raíz. Cada uno tiene su prueba de regresión.",
+          "35 escenarios end-to-end en Playwright, en escritorio y móvil: registro, login, carrito, checkout y panel de administración. Page Object Model, selectores accesibles y datos propios por prueba.",
+          "95 pruebas de API con Jest y Supertest contra PostgreSQL y Redis reales, y pruebas de carga con k6: 0 errores en 15.600 peticiones y p95 por debajo de 250 ms con 170 usuarios concurrentes.",
+          "Encontré, documenté y corregí 10 defectos (2 de severidad alta), con pasos para reproducirlos, evidencia, causa raíz y solución. Cada uno tiene su prueba de regresión.",
           "Plan de pruebas e informe de resultados con técnicas ISTQB. GitHub Actions corre todo en cada push y publica los informes.",
         ],
         stack: ["Playwright", "Jest", "Supertest", "k6", "GitHub Actions", "ISTQB"],
@@ -409,9 +409,9 @@ const en: Content = {
         summary:
           "I ran a full QA cycle on the store, the way a quality team would: a test plan, automation at three levels, load testing and defect reports.",
         points: [
-          "30 Playwright end-to-end scenarios on desktop and mobile: sign-up, login, cart, checkout and the admin panel. Page Object Model, accessible selectors and per-test data.",
-          "89 API tests with Jest and Supertest against real PostgreSQL and Redis, plus k6 load tests: 0 errors across 15,600 requests and p95 under 250 ms with 170 concurrent users.",
-          "Found and documented 10 defects (2 high severity) with steps to reproduce, evidence and root cause. Each one has its own regression test.",
+          "35 Playwright end-to-end scenarios on desktop and mobile: sign-up, login, cart, checkout and the admin panel. Page Object Model, accessible selectors and per-test data.",
+          "95 API tests with Jest and Supertest against real PostgreSQL and Redis, plus k6 load tests: 0 errors across 15,600 requests and p95 under 250 ms with 170 concurrent users.",
+          "Found, documented and fixed 10 defects (2 high severity), with steps to reproduce, evidence, root cause and fix. Each one has its own regression test.",
           "Test plan and test summary report using ISTQB techniques. GitHub Actions runs everything on every push and publishes the reports.",
         ],
         stack: ["Playwright", "Jest", "Supertest", "k6", "GitHub Actions", "ISTQB"],
