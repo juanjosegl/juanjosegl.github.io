@@ -11,12 +11,20 @@ export const links = {
 
 // Render free tier sleeps after ~15 min idle; the hero pings these so demos are awake when opened.
 export const apis = [
+  { id: "asistente", name: "Asistente laboral", url: "https://asistente-laboral.onrender.com/api/salud" },
   { id: "projectflow", name: "ProjectFlow", url: "https://projectflow-api-iyet.onrender.com/api/v1/health" },
   { id: "amshop", name: "AM Shop", url: "https://am-shop-backend.onrender.com/health" },
   { id: "rednexus", name: "RedNexus", url: "https://rednexus-api.onrender.com/api/health" },
 ] as const;
 
-const projectLinks: Record<string, { demo: string; docs: string; frontend: string; backend: string; platform?: string }> = {
+const projectLinks: Record<string, { demo: string; docs: string; frontend: string; backend: string; platform?: string; evals?: string }> = {
+  asistente: {
+    demo: "https://asistente-laboral.onrender.com",
+    docs: "https://asistente-laboral.onrender.com/docs",
+    frontend: "https://github.com/juanjosegl/asistente-laboral/tree/main/frontend",
+    backend: "https://github.com/juanjosegl/asistente-laboral/tree/main/backend",
+    evals: "https://github.com/juanjosegl/asistente-laboral#resultados",
+  },
   radar: {
     demo: "https://d2hm7z6t1rqhcq.cloudfront.net/",
     docs: "https://github.com/juanjosegl/radar-empleo#arquitectura",
@@ -71,8 +79,26 @@ const es = {
     seconds: "s",
   },
   projectsTitle: "Proyectos",
-  projectLabels: { demo: "Abrir demo", docs: "Documentación de la API", frontend: "Código del frontend", backend: "Código del backend", platform: "Código de la plataforma", project: "Proyecto", extras: "Construido sobre" },
+  projectLabels: { demo: "Abrir demo", docs: "Documentación de la API", frontend: "Código del frontend", backend: "Código del backend", platform: "Código de la plataforma", evals: "Resultados de la evaluación", project: "Proyecto", extras: "Construido sobre" },
   projects: [
+    {
+      id: "asistente",
+      name: "Asistente laboral",
+      tagline: "Agente de IA que responde sobre derecho laboral citando la ley",
+      summary:
+        "Preguntas con tus palabras, por ejemplo cuánto te deben si te despiden, y responde con el artículo del Código Sustantivo del Trabajo de Colombia abierto al lado. Si la ley no responde la pregunta, lo dice en vez de inventar. Orienta, pero no reemplaza a un abogado.",
+      image: "/projects/asistente-laboral-respuesta.jpg",
+      imageAlt: "Asistente laboral responde cuánto se debe por un despido sin justa causa, con el monto calculado y el artículo 64 de la ley resaltado al lado",
+      points: [
+        "Agente en LangGraph con Gemini que decide cuándo buscar en la ley y cuándo calcular, recuerda la conversación y muestra en vivo cada paso.",
+        "RAG sobre 408 artículos: embeddings en PostgreSQL con pgvector. Los artículos largos se indexan por partes, pero el agente los recibe completos.",
+        "Controles contra respuestas inventadas: el código verifica que cada artículo citado salga de la búsqueda; si no, el agente corrige una vez o se abstiene. La indemnización la calcula una función con pruebas, no el modelo.",
+        "Evaluado con preguntas en lenguaje cotidiano: el artículo correcto queda entre los 5 primeros en 44 de 44, el monto es exacto en 14 de 15 intentos y se abstiene en 6 de 6 preguntas que la ley no responde.",
+        "Servidor MCP con las mismas herramientas para Claude o Cursor, y 66 pruebas automáticas que GitHub Actions corre en cada push.",
+      ],
+      stack: ["Python", "LangGraph", "Gemini", "RAG", "Embeddings", "pgvector", "MCP", "FastAPI", "React", "TypeScript", "Docker", "GitHub Actions"],
+      links: projectLinks.asistente,
+    },
     {
       id: "radar",
       name: "Radar de empleo",
@@ -234,10 +260,10 @@ const es = {
   skills: [
     { group: "Lenguajes", items: "TypeScript, JavaScript, PHP, Java, C#, Python, SQL, HTML5, CSS3" },
     { group: "Frontend", items: "Vue.js, React, Next.js, Angular, Tailwind CSS" },
-    { group: "Backend", items: "NestJS, Node.js, Laravel, Spring Boot, ASP.NET, APIs REST, microservicios, Prisma, Swagger/OpenAPI" },
+    { group: "Backend", items: "NestJS, Node.js, FastAPI, Laravel, Spring Boot, ASP.NET, APIs REST, microservicios, Prisma, Swagger/OpenAPI" },
     { group: "Bases de datos", items: "PostgreSQL, MySQL, SQL Server, Redis, MongoDB, pgvector" },
     { group: "QA y pruebas", items: "Playwright, Selenium, JMeter, Jest, Supertest, Postman, k6, pruebas E2E, de API y de carga, pruebas funcionales y de regresión, casos y planes de prueba y reporte de defectos (ISTQB)" },
-    { group: "Automatización e IA", items: "n8n, Ollama, APIs de LLM compatibles con OpenAI, tool calling, servidores MCP, salidas estructuradas con JSON Schema, RAG, embeddings, pgvector, Telegram Bot API" },
+    { group: "Automatización e IA", items: "LangGraph, Gemini, n8n, Ollama, APIs de LLM compatibles con OpenAI, tool calling, servidores MCP, salidas estructuradas con JSON Schema, RAG, embeddings, pgvector, Telegram Bot API" },
     { group: "DevOps y nube", items: "AWS (Lambda, DynamoDB, API Gateway, S3, CloudFront, Cognito, EventBridge, CloudWatch), AWS SAM / CloudFormation, Docker, Kubernetes, Argo CD, CI/CD con GitHub Actions, Git, Scrum, Linux, SSH, Vercel, Render" },
     { group: "Escritorio", items: "Aplicaciones de escritorio y videojuegos con Java, C# / .NET y Unity" },
     { group: "Idiomas", items: "Español nativo · Inglés técnico de uso diario en código y documentación; conversación A2" },
@@ -290,10 +316,25 @@ const en: Content = {
     seconds: "s",
   },
   projectsTitle: "Projects",
-  projectLabels: { demo: "Open demo", docs: "API docs", frontend: "Frontend code", backend: "Backend code", platform: "Platform code", project: "Project", extras: "Built on top of" },
+  projectLabels: { demo: "Open demo", docs: "API docs", frontend: "Frontend code", backend: "Backend code", platform: "Platform code", evals: "Evaluation results", project: "Project", extras: "Built on top of" },
   projects: [
     {
       ...es.projects[0],
+      name: "Labor Law Assistant",
+      tagline: "AI agent that answers labor law questions by citing the law",
+      summary:
+        "Ask in your own words, for example how much you are owed if you get fired, and it answers with the relevant article of Colombia's Labor Code open alongside. If the law doesn't answer the question, it says so instead of making something up. It gives guidance, not legal advice. The app is in Spanish.",
+      imageAlt: "Labor Law Assistant answering how much is owed for a dismissal without just cause, with the calculated amount and article 64 of the law highlighted alongside",
+      points: [
+        "LangGraph agent with Gemini that decides when to search the law and when to calculate, remembers the conversation and shows each step live.",
+        "RAG over 408 articles: embeddings in PostgreSQL with pgvector. Long articles are indexed in parts, but the agent receives them in full.",
+        "Guardrails against made-up answers: code checks that every cited article came from the search; if not, the agent corrects itself once or abstains. Severance is calculated by a tested function, not by the model.",
+        "Evaluated on everyday-language questions: the right article is in the top 5 in 44 of 44, the amount is exact in 14 of 15 attempts, and it abstains on 6 of 6 questions the law doesn't answer.",
+        "MCP server with the same tools for Claude or Cursor, and 66 automated tests run by GitHub Actions on every push.",
+      ],
+    },
+    {
+      ...es.projects[1],
       name: "Job Radar",
       tagline: "Serverless job finder on AWS, with AI",
       summary:
@@ -307,7 +348,7 @@ const en: Content = {
       ],
     },
     {
-      ...es.projects[1],
+      ...es.projects[2],
       tagline: "Project manager for teams",
       summary: "Kanban boards, roles, invitations and notifications. You get into a demo team with one click, no sign-up.",
       imageAlt: "ProjectFlow dashboard with tasks by status and recent activity",
@@ -336,7 +377,7 @@ const en: Content = {
       ],
     },
     {
-      ...es.projects[2],
+      ...es.projects[3],
       tagline: "Online store with an admin panel",
       summary:
         "Catalog, cart and checkout on top of an API that protects stock. The sign-in page includes test accounts for a customer and an admin.",
@@ -383,7 +424,7 @@ const en: Content = {
       ],
     },
     {
-      ...es.projects[3],
+      ...es.projects[4],
       tagline: "AI-powered peer tutoring network · Led a 5-person team",
       summary:
         "A 5-person team project that I led from start to finish. A student posts a question as text or a voice note, and a local AI suggests the 3 classmates best able to help, explaining why. The demo runs the fallback AI; sign in with laura.demo@rednexus.dev and the password demo12345.",
@@ -437,10 +478,10 @@ const en: Content = {
   skills: [
     { group: "Languages", items: "TypeScript, JavaScript, PHP, Java, C#, Python, SQL, HTML5, CSS3" },
     { group: "Frontend", items: "Vue.js, React, Next.js, Angular, Tailwind CSS" },
-    { group: "Backend", items: "NestJS, Node.js, Laravel, Spring Boot, ASP.NET, REST APIs, microservices, Prisma, Swagger/OpenAPI" },
+    { group: "Backend", items: "NestJS, Node.js, FastAPI, Laravel, Spring Boot, ASP.NET, REST APIs, microservices, Prisma, Swagger/OpenAPI" },
     { group: "Databases", items: "PostgreSQL, MySQL, SQL Server, Redis, MongoDB, pgvector" },
     { group: "QA and testing", items: "Playwright, Selenium, JMeter, Jest, Supertest, Postman, k6, E2E, API and load testing, functional and regression testing, test cases, test plans and defect reports (ISTQB)" },
-    { group: "Automation and AI", items: "n8n, Ollama, OpenAI-compatible LLM APIs, tool calling, MCP servers, structured outputs with JSON Schema, RAG, embeddings, pgvector, Telegram Bot API" },
+    { group: "Automation and AI", items: "LangGraph, Gemini, n8n, Ollama, OpenAI-compatible LLM APIs, tool calling, MCP servers, structured outputs with JSON Schema, RAG, embeddings, pgvector, Telegram Bot API" },
     { group: "DevOps and cloud", items: "AWS (Lambda, DynamoDB, API Gateway, S3, CloudFront, Cognito, EventBridge, CloudWatch), AWS SAM / CloudFormation, Docker, Kubernetes, Argo CD, CI/CD with GitHub Actions, Git, Scrum, Linux, SSH, Vercel, Render" },
     { group: "Desktop", items: "Desktop applications and games with Java, C# / .NET and Unity" },
     { group: "Spoken languages", items: "Spanish (native) · Daily technical English in code and documentation; conversation A2" },
