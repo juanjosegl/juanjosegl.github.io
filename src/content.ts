@@ -64,7 +64,7 @@ const es = {
     name: "Juan José Gutiérrez Lasso",
     role: "Ingeniero de Sistemas · Desarrollador Full Stack",
     intro:
-      "Llevo 6 años construyendo software web y de escritorio y trabajo como desarrollador desde 2022: como freelance desarrollo aplicaciones por encargo y en remoto para EE. UU. soy el único desarrollador frontend de una plataforma creada desde cero. Diseño APIs seguras con NestJS y Laravel, despliego servicios serverless en AWS, automatizo pruebas con Playwright y k6, y construyo automatizaciones con IA. Vivo en Popayán, Colombia, y busco un equipo donde asumir retos grandes, en remoto o presencial: tengo disponibilidad para trasladarme.",
+      "Llevo 6 años construyendo software web y de escritorio y trabajo como desarrollador desde 2022: como freelance desarrollo aplicaciones por encargo, y trabajé más de un año en remoto para EE. UU., donde fui el único desarrollador frontend de una plataforma creada desde cero. Diseño APIs seguras con NestJS y Laravel, despliego servicios serverless en AWS, automatizo pruebas con Playwright y k6, y construyo automatizaciones con IA. Vivo en Popayán, Colombia, y busco un equipo donde asumir retos grandes, en remoto o presencial: tengo disponibilidad para trasladarme.",
     cv: "Descargar CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso.pdf",
     email: "Escribirme",
@@ -224,13 +224,13 @@ const es = {
     role: "Full Stack Developer",
     company: "ASAP Temporary Staffing",
     where: "Remoto para EE. UU.",
-    when: "Agosto 2025 – hoy",
+    when: "Agosto 2025 – diciembre 2026",
     parts: [
       {
         name: "Plataforma de delivery, creada desde cero",
         stack: ["Vue.js", "NestJS", "TypeScript"],
         points: [
-          "Desarrollé el 100 % del frontend web como único desarrollador frontend, en unos 6 meses: paneles para los roles Restaurante, Soporte y Administrador. Está en pruebas internas antes del lanzamiento.",
+          "Desarrollé el 100 % del frontend web como único desarrollador frontend, en unos 6 meses: paneles para los roles Restaurante, Soporte y Administrador. Quedó en pruebas internas antes del lanzamiento.",
           "Implementé permisos configurables: el administrador activa o desactiva módulos por rol sin tocar código.",
           "Amplié el backend en NestJS con endpoints para la web y la app móvil, incluida toda la lógica de delivery.",
         ],
@@ -301,7 +301,7 @@ const en: Content = {
     name: "Juan José Gutiérrez Lasso",
     role: "Systems Engineer · Full Stack Developer",
     intro:
-      "I've been building web and desktop software for 6 years and working as a developer since 2022: as a freelancer I build custom applications, and I work remotely for a US company as the sole frontend developer of a platform built from scratch. I design secure APIs with NestJS and Laravel, deploy serverless services on AWS, automate testing with Playwright and k6, and build AI automations. I live in Popayán, Colombia, and I'm looking for a team where I can take on big challenges, remote or on-site: I'm open to relocating.",
+      "I've been building web and desktop software for 6 years and working as a developer since 2022: as a freelancer I build custom applications, and for over a year I worked remotely for a US company, where I was the sole frontend developer of a platform built from scratch. I design secure APIs with NestJS and Laravel, deploy serverless services on AWS, automate testing with Playwright and k6, and build AI automations. I live in Popayán, Colombia, and I'm looking for a team where I can take on big challenges, remote or on-site: I'm open to relocating.",
     cv: "Download CV",
     cvFile: "/cv/CV-Juan-Jose-Gutierrez-Lasso-EN.pdf",
     email: "Email me",
@@ -442,13 +442,13 @@ const en: Content = {
     role: "Full Stack Developer",
     company: "ASAP Temporary Staffing",
     where: "Remote, US-based",
-    when: "August 2025 – present",
+    when: "August 2025 – December 2026",
     parts: [
       {
         ...es.job.parts[0],
         name: "Delivery platform, built from scratch",
         points: [
-          "Built 100% of the web frontend as the sole frontend developer in about 6 months: dashboards for the Restaurant, Support and Admin roles. Currently in internal testing before launch.",
+          "Built 100% of the web frontend as the sole frontend developer in about 6 months: dashboards for the Restaurant, Support and Admin roles. It was in internal testing before launch when I left.",
           "Implemented configurable permissions: admins turn modules on or off per role without code changes.",
           "Extended the NestJS backend with endpoints for the web and mobile apps, including all delivery logic.",
         ],
